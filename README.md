@@ -1,17 +1,57 @@
-# digital_gate_pass
+# Digital Gate Pass System
 
-A new Flutter project.
+A Flutter mobile application designed to digitize college gate-pass workflows, with separate interfaces for teachers and security staff.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Teacher dashboard, pass generation and pass history
+- PDF pass preview, printing and sharing
+- Security dashboard, QR scanning and entry/exit screens
+- Sign-in and registration flows, including Google sign-in support
+- Firebase integration with local Hive storage
 
-A few resources to get you started if this is your first Flutter project:
+## Technology stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Technology | Purpose |
+| --- | --- |
+| Flutter / Dart | Cross-platform mobile UI |
+| Firebase Authentication | Account authentication |
+| Firebase Realtime Database | Remote data |
+| Hive | Local storage |
+| mobile_scanner | QR code scanning |
+| pdf, printing, share_plus | Pass documents and sharing |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Getting started
+
+Install the Flutter SDK (Dart 3.x), Android Studio or Xcode as appropriate, and a compatible device or emulator.
+
+```bash
+git clone https://github.com/Daniel-code69/gate-pass-system.git
+cd gate-pass-system
+flutter pub get
+flutter doctor
+flutter run
+```
+
+For connected authentication and data features, configure your own Firebase project, platform configuration, sign-in providers and database access rules. Camera permissions and physical-device testing are recommended for scanning. The app also contains local demo-user initialization; demo accounts must not be used in a real access-control deployment.
+
+## Project structure
+
+- `lib/main.dart` — application initialization
+- `lib/screens/teacher/` — teacher workflows
+- `lib/screens/security/` — scanning and entry/exit workflows
+- `lib/services/` — application services
+- `lib/utils/` — shared utilities and theme
+- `assets/` — application assets
+- `test/` — Flutter test directory
+
+## Validation
+
+```bash
+flutter analyze
+flutter test
+```
+
+This is a development project, not a certified physical-security system. Before real-world use, validate server-side authorization, pass expiry/replay prevention, offline synchronization and data privacy. The build and tests have not been independently run for this documentation update.
+
+[Flutter documentation](https://docs.flutter.dev/) · [Developer profile](https://github.com/Daniel-code69)
